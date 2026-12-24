@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
-  "forceUpdate": true,
+  "version": "1.0.7",
+  "forceUpdate": false,
   "notes": "Critical fixes"
 }
