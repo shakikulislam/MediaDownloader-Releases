@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaDownloader — Fast & Clean Desktop Media Downloader for Windows</title>
+  <meta name="description" content="Download videos and audio effortlessly on Windows with MediaDownloader. Powered by yt-dlp & FFmpeg, clean interface, and automatic updates." />
+  <meta name="keywords" content="MediaDownloader, Windows video downloader, yt-dlp GUI, FFmpeg downloader, desktop media downloader" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 16px 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .meta {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: 24px 0 42px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, #0f172a 0%, #162a42 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+
+    .banner h2 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0ea5e9;
+      color: #082f49;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">v1.0.5 • Windows 64-bit</div>
+      <h1>MediaDownloader</h1>
+      <p class="tagline">Paste, pick, save. A fast, clean desktop utility powered by <strong>yt-dlp</strong> &amp; <strong>FFmpeg</strong> — built for Windows without clutter or ads.</p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/shakikulislam/MediaDownloader-Releases/releases/latest">
+          Download Latest Setup (.exe)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/shakikulislam/MediaDownloader-Releases">
+          View on GitHub
+        </a>
+      </div>
+      <div class="meta">Free &bull; Lightweight Installer &bull; Built-in Auto-Updates</div>
+    </header>
+
+    <section class="features">
+      <div class="card">
+        <h3>Powered by yt-dlp &amp; FFmpeg</h3>
+        <p>Reliable video and audio downloads with automatic format merging behind a clean Windows interface.</p>
+      </div>
+      <div class="card">
+        <h3>Clean &amp; Distraction-Free</h3>
+        <p>No pop-ups, no third-party ad SDKs, and no bundled bloatware — just paste your link and save.</p>
+      </div>
+      <div class="card">
+        <h3>Built-in Auto-Updater</h3>
+        <p>Stay on the latest release effortlessly with ZIP-based in-app updates directly from GitHub Releases.</p>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div>
+        <h2>Custom Desktop Tools &amp; Automation</h2>
+        <p>Need a custom Windows app, PDF/OCR tool, or workflow automation? Contact <strong>MD SHAKIKUL ISLAM</strong>.</p>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="copyEmail()">Get in Touch</button>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 MD SHAKIKUL ISLAM &bull; <a href="https://github.com/shakikulislam/MediaDownloader-Releases">GitHub Releases</a></p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Email copied: shakikulislam625010@gmail.com</div>
+
+  <script>
+    function copyEmail() {
+      const email = "shakikulislam625010@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+    }
+  </script>
+</body>
+</html>
